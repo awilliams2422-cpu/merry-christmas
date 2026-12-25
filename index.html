@@ -28,12 +28,11 @@
     -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); padding: 12px 20px; border-radius: 999px; min-height: 48px; cursor: pointer; }
   button:active { transform: scale(.97); }
   #sound { left: 12px; color: #b9b4ad; font-size: 15px; padding: 10px 16px; min-height: 44px; }
-  #sound.on, #motion.on { background: rgba(52,168,83,.6); border-color: rgba(120,220,140,.5); color: #fff; }
+  #sound.on { background: rgba(52,168,83,.6); border-color: rgba(120,220,140,.5); color: #fff; }
   #skip { right: 8px; background: none; border: none; color: rgba(240,235,228,.75); font-size: 15px; text-decoration: underline; text-underline-offset: 3px; padding: 10px 12px; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .ui { position: fixed; left: 0; right: 0; bottom: max(22px, calc(env(safe-area-inset-bottom) + 10px)); display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; pointer-events: none; }
   .ui button { pointer-events: auto; }
   #shake { background: rgba(255,255,255,.22); font-size: 18px; padding: 14px 30px; min-height: 54px; }
-  #motion { color: #b9b4ad; }
   .hide { display: none !important; }
   #card { position: fixed; left: 0; right: 0; top: max(58px, calc(env(safe-area-inset-top) + 44px)); text-align: center; pointer-events: none; }
   #card h1 { margin: 0; font: 400 clamp(44px, 12.6vw, 92px)/1.05 "Snell Roundhand", "Apple Chancery", "Brush Script MT", "Segoe Script", cursive; color: #fbf1dc;
@@ -65,11 +64,11 @@
 <div id="hint" role="status"></div>
 <button id="sound" class="top" aria-pressed="false">Sound off</button>
 <button id="skip" class="top">Skip to the gift</button>
-<div class="ui"><button id="shake" class="hide">Shake</button><button id="motion" class="hide">Motion off</button><button id="again" class="hide">Play again</button></div>
+<div class="ui"><button id="shake" class="hide">Make it snow</button><button id="again" class="hide">Play again</button></div>
 <div id="flash"></div>
 <div id="load">Opening your card…</div>
 <div id="err">This browser couldn't start 3D graphics. Try opening the link in Safari or Chrome.</div>
 <script>addEventListener('error', () => { if (!window.__globe || !window.__globe.frames) document.getElementById('err').style.display = 'grid'; });</script>
-<script type="module" src="./app-b11b373b.js"></script>
+<script type="module" src="./app-3d2c5a26.js"></script>
 </body>
 </html>
