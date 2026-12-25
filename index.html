@@ -43,6 +43,13 @@
     opacity: 0; transition: opacity .5s; }
   #card.show h1 span { opacity: 1; filter: none; transform: none; }
   #card.show p { opacity: 1; transition: opacity 1.4s 1.5s; }
+  #photo { position: fixed; left: 50%; bottom: max(96px, calc(env(safe-area-inset-bottom) + 84px)); height: min(52vh, 118vw); aspect-ratio: 720 / 1303;
+    transform: translate(-50%, 110vh); opacity: 0; transition: transform 1.9s cubic-bezier(.2,.8,.2,1), opacity 1.2s; padding: 9px; box-sizing: border-box; border-radius: 6px;
+    background: linear-gradient(135deg, #b8893c, #f3dfa6 30%, #c8984a 55%, #f6e6b4 80%, #a97a33); box-shadow: 0 0 0 1px rgba(80,50,10,.5), 0 0 70px 14px rgba(255,185,100,.42), 0 18px 40px rgba(0,0,0,.55); cursor: pointer; }
+  #photo img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.3); }
+  #photo.show { transform: translate(-50%, 0); opacity: 1; }
+  #photo.show.tuck { transform: translate(-50%, 78%); }
+  @media (min-aspect-ratio: 1/1) { #photo { left: auto; right: 7vw; bottom: 9vh; height: 70vh; transform: translate(0, 110vh); } #photo.show { transform: none; } #photo.show.tuck { transform: translate(0, 78%); } }
   #flash { position: fixed; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 55%, #fff6e2 0%, #ffd9a0 35%, #7a4a2a 75%, #1a0f0a 100%); transition: opacity .55s ease; }
   #flash.on { opacity: 1; }
   #load { position: fixed; inset: 0; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 60%, #16213a, #070b14 70%); color: rgba(240,235,228,.8);
@@ -54,6 +61,7 @@
 <body>
 <canvas id="c" aria-label="A snowy night clearing with a log cabin, where a gift is hidden"></canvas>
 <div id="card" aria-live="polite"><h1 id="mc" aria-label="Merry Christmas"></h1><p>from the Williams family</p></div>
+<div id="photo" class="hide" role="button" aria-label="Family photo. Tap to tuck it away or bring it back."><img alt="The Williams family by their Christmas tree" decoding="async"></div>
 <div id="hint" role="status"></div>
 <button id="sound" class="top" aria-pressed="false">Sound off</button>
 <button id="skip" class="top">Skip to the gift</button>
@@ -62,6 +70,6 @@
 <div id="load">Opening your card…</div>
 <div id="err">This browser couldn't start 3D graphics. Try opening the link in Safari or Chrome.</div>
 <script>addEventListener('error', () => { if (!window.__globe || !window.__globe.frames) document.getElementById('err').style.display = 'grid'; });</script>
-<script type="module" src="./app-ba3d3387.js"></script>
+<script type="module" src="./app-b11b373b.js"></script>
 </body>
 </html>
